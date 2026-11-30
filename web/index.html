@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equilibra</title>
+  <meta name="description" content="A load-balancing mixing desk: watch eight routing strategies, including one that learns, run on the same traffic.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231c1d20'/%3E%3Crect x='6' y='6' width='5' height='20' fill='%2339d353'/%3E%3Crect x='14' y='12' width='5' height='14' fill='%23f2b705'/%3E%3Crect x='22' y='9' width='5' height='17' fill='%2339d353'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="desk">
+    <header class="nameplate">
+      <div>
+        <h1>EQUILIBRA</h1>
+        <p>load balancing console · eight strategies · one traffic stream</p>
+      </div>
+      <div class="power"><span class="led" id="power-led"></span><span id="power-text">LOADING PYTHON</span></div>
+    </header>
+
+    <section class="scenes" aria-label="Scenario">
+      <h2 class="engraved">SCENE</h2>
+      <div class="scene-buttons" id="scenes"></div>
+      <p class="story" id="story"></p>
+      <div class="trims">
+        <label>LOAD <input type="range" id="load" min="0.3" max="1" step="0.05"><output id="load-out"></output></label>
+        <label>SEED <input type="number" id="seed" min="0" value="1"></label>
+        <button class="push" id="reroll" title="A different traffic stream">NEW TRAFFIC</button>
+      </div>
+    </section>
+
+    <section class="board" aria-label="Servers">
+      <div class="strips" id="strips"></div>
+      <div class="master">
+        <h2 class="engraved light">ROUTING</h2>
+        <div class="strategies" id="strategies" role="radiogroup" aria-label="Strategy"></div>
+        <p class="blurb" id="blurb"></p>
+        <div class="transport">
+          <button class="push play" id="play" disabled>▶ PLAY</button>
+          <button class="push" id="restart" disabled>REWIND</button>
+          <label class="tiny">RATE <select id="rate"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="3">3×</option></select></label>
+        </div>
+        <div class="readouts">
+          <div><span>TIME</span><b id="r-time">000.0</b></div>
+          <div><span>P95 NOW</span><b id="r-p95">----</b></div>
+          <div><span>DROPPED</span><b id="r-drop">0</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scope-wrap">
+      <h2 class="engraved">SCOPE <small>95th-percentile latency in each window, this run</small></h2>
+      <div class="scope"><svg id="scope" viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Latency over time"></svg></div>
+      <div class="totals" id="totals"></div>
+    </section>
+
+    <section class="shootout">
+      <div class="shoot-head">
+        <h2 class="engraved">SHOOTOUT <small>every strategy, the same traffic</small></h2>
+        <button class="push" id="compare" disabled>RUN ALL EIGHT</button>
+      </div>
+      <div id="bars" class="paper"><p class="hint">Runs all eight strategies on exactly the same requests, then ranks them.</p></div>
+      <div id="lines" class="paper" hidden></div>
+    </section>
+
+    <section class="bench">
+      <h2 class="engraved">BENCH RESULTS <small>measured ahead of time</small></h2>
+      <div id="bench" class="paper"><p class="hint">No benchmark file found.</p></div>
+    </section>
+
+    <footer>The simulator, the strategies and every number here come from the same Python package the tests run, executed in your browser by Pyodide.</footer>
+  </div>
+  <div class="tooltip" id="tooltip" hidden></div>
+</body>
+</html>
